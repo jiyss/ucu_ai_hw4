@@ -61,8 +61,8 @@ $$
 | Gemma QLoRA + Zero-shot                | 66.01%              |
 | Gemma QLoRA + CoT                      | 91.50%              |
 | Gemma QLoRA + CoT + Fallback           | **93.14%**          |
-| Knowledge Distillation                 | 81.70%              |
-| Synthetic Data + Error Correction SFT  | 66.99%              |
+| Knowledge distillation                 | 81.70%              |
+| Synthetic Data + Error correction SFT  | 66.99%              |
 
 ### MamayLM adaptive reasoning
 
@@ -70,13 +70,13 @@ $$
 |------------------------------------------|---------------------|
 | CoT (baseline)                           | 84.97%              |
 | Plan-then-solve                          | 85.62%              |
-| Self-Consistency                         | 89.54%              |
-| Self-Consistency + Self-Verification     | 91.50%              |
-| Adaptive Reasoning + Prompts + Retrieval | **92.48%**          |
+| Self-consistency                         | 89.54%              |
+| Self-consistency + Self-verification     | 91.50%              |
+| Adaptive reasoning + prompts + retrieval | **92.48%**          |
 
 
 <!-- ![Training loss](images/loss.png) -->
 
 ## Conclusion
 
-> Summarize your findings here.
+> Найкращий результат показала донавчена Gemma з точністю 91,095% на каглі. Експерименти показали, що більше навчальних даних не завжди означає кращий результат і вибір промптів також має великий вплив на точність. Надалі можна було б детальніше проаналізувати помилки моделі, також покращити якість синтетичних задач та добре було б протестувати різні параметри навчання для категорій, у яких модель найчастіше помиляється.
