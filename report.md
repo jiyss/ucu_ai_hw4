@@ -13,7 +13,14 @@ date: 2026-11-27
 
 ## Fine-tuning
 
-Для навчання Gemma я використала supervised fine-tuning (SFT) за допомогою QLoRA. Цей метод дозволяє залишити основні ваги моделі без змін та навчати лише матриці A і B.
+Для навчання Gemma я використала supervised fine-tuning (SFT) за допомогою QLoRA. Цей метод дозволяє залишити основні ваги моделі без змін та навчати лише додаткові матриці $A$ і $B$.
+
+$$
+W' = W + \frac{\alpha}{r}BA
+\quad (\alpha = 16,\ r = 8)
+$$
+
+де $W$ - початкові ваги моделі, $W'$ - адаптовані ваги, $\alpha$ - коефіцієнт масштабування, а $r$ - ранг матриць, який визначає кількість додаткових параметрів.
 
 Спочатку я навчала Gemma на всій навчальній вибірці (1220 прикладів) з learning rate 0,0001, проте точність CoT знизилася з 90,52% до 88,56%. У наступному експерименті я використала половину навчальної вибірки (610 прикладів) та менший learning rate (0,00001), щоб зменшити вплив додаткового навчання на початкові здібності моделі. Після однієї епохи навчання точність CoT зросла до 91,50%, а zero-shot з 63,73% до 66,01%. Також я додала zero-shot fallback, тобто якщо CoT не давав числової відповіді, модель повторно розв'язувала задачу без покрокових пояснень. Це підвищило точність до 93,14% (285 із 306 задач) і це на 1,96% більше за результат бейзлайн Gemma з таким самим fallback. Навчений адаптер на [Hugging Face](https://huggingface.co/jiyss/gemma-3-4b-ukrainian-math-qlora).
 
@@ -46,16 +53,16 @@ date: 2026-11-27
 
 ### Fine-tuning Results
 
-| Model/Method                          | Validation Accuracy |
-|---------------------------------------|---------------------|
-| Gemma Zero-shot (baseline)            | 63.73%              |
-| Gemma CoT (improved parser)           | 90.52%              |
-| Gemma CoT + Fallback (baseline)       | 91.18%              |
-| Gemma QLoRA + Zero-shot               | 66.01%              |
-| Gemma QLoRA + CoT                     | 91.50%              |
-| Gemma QLoRA + CoT + Fallback          | **93.14%**          |
-| Knowledge Distillation                | 81.70%              |
-| Synthetic Data + Error Correction SFT | 66.99%              |
+| Model/Method                           | Validation Accuracy |
+|----------------------------------------|---------------------|
+| Gemma Zero-shot (baseline)             | 63.73%              |
+| Gemma CoT (improved answer extraction) | 90.52%              |
+| Gemma CoT + Fallback (baseline)        | 91.18%              |
+| Gemma QLoRA + Zero-shot                | 66.01%              |
+| Gemma QLoRA + CoT                      | 91.50%              |
+| Gemma QLoRA + CoT + Fallback           | **93.14%**          |
+| Knowledge Distillation                 | 81.70%              |
+| Synthetic Data + Error Correction SFT  | 66.99%              |
 
 ### MamayLM Adaptive Reasoning
 
