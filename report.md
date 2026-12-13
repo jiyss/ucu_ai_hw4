@@ -1,5 +1,5 @@
 ---
-title: Homework 4 -- Your Title Here
+title: Homework 4 - Ukrainian School Math with Small LLMs
 author: Jiya Lal
 course: Artificial Intelligence · UCU
 date: 2026-11-27
