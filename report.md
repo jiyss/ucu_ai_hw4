@@ -31,6 +31,17 @@ def accuracy(y_true, y_pred):
 | Baseline | 0.71     | 0.68 |
 | Ours     | 0.84     | 0.82 |
 
+| Експеримент     | Validation accuracy |
+|---------------------------------------|
+| Gemma CoT (improved)         | 90,52% |
+| Gemma CoT + fallback         | 91,18% |
+| Gemma QLoRA + CoT            | 91,50% |
+| Gemma QLoRA + CoT + fallback | **93,14%** |
+| Reasoning distillation       | 81,70% |
+| Synthetic data fine-tuning   | 66,99% |
+| MamayLM Adaptive v1          | 91,50% |
+| MamayLM Adaptive v2          | 92,48% |
+
 Images go into the `images/` folder:
 
 <!-- ![Training loss](images/loss.png) -->
