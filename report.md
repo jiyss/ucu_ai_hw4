@@ -32,15 +32,15 @@ $$
 
 ## Results (kaggle leaderboard)
 
-| Submission         | Public Score | Private Score |
-|--------------------|--------------|---------------|
-| Initial Submission | 90.168%      | 89.811%       |
-| Final Submission 1 | 90.823%      | **91.095%**   |
-| Final Submission 2 | **90.917%**  | 90.974%       |
+| Submission                                      | Public Score | Private Score |
+|-------------------------------------------------|--------------|---------------|
+| Gemma QLoRA + CoT + Fallback                    | 90.168%      | 89.811%       |
+| Gemma QLoRA + Targeted retrieval (3 categories) | 90.823%      | **91.095%**   |
+| Gemma QLoRA + Targeted retrieval (6 categories) | **90.917%**  | 90.974%       |
 
 ## Appendix
 
-### Prompting Strategies Comparison
+### Prompting strategies
 
 | Method               | Gemma      | MamayLM    |
 |----------------------|------------|------------|
@@ -51,9 +51,9 @@ $$
 | Tool use             | 44.44%     | 3.59%      |
 | Improved tool use    | 74.18%     | 62.42%     |
 
-### Fine-tuning Results
+### Fine-tuning results
 
-| Model/Method                           | Validation Accuracy |
+| Model/Method                           | Validation accuracy |
 |----------------------------------------|---------------------|
 | Gemma Zero-shot (baseline)             | 63.73%              |
 | Gemma CoT (improved answer extraction) | 90.52%              |
@@ -64,9 +64,9 @@ $$
 | Knowledge Distillation                 | 81.70%              |
 | Synthetic Data + Error Correction SFT  | 66.99%              |
 
-### MamayLM Adaptive Reasoning
+### MamayLM adaptive reasoning
 
-| Method                                   | Validation Accuracy |
+| Method                                   | Validation accuracy |
 |------------------------------------------|---------------------|
 | CoT (baseline)                           | 84.97%              |
 | Plan-then-solve                          | 85.62%              |
